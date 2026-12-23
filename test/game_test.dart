@@ -28,10 +28,11 @@ void main() {
       hit.update(.01);
       expect(hit.phase, RunPhase.gameOver);
 
-      final safe = SkateGame()..start();
+      final safe = SkateGame(random: Random(1))..start();
+      final box = Obstacle(1, kind, 0);
       safe.obstacles
         ..clear()
-        ..add(Obstacle(1, kind, 0));
+        ..add(box);
       if (kind == ObstacleKind.low) {
         safe.ollie();
       } else {
@@ -39,10 +40,10 @@ void main() {
       }
       // Put the action in its effective interval.
       for (int i = 0; i < 20; i++) {
-        safe.obstacles.single.z = 50;
+        box.z = 50;
         safe.update(.01);
       }
-      safe.obstacles.single.z = 0;
+      box.z = 0;
       safe.update(.01);
       expect(safe.phase, RunPhase.playing);
     }
